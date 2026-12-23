@@ -4246,7 +4246,6 @@ window.GEARBOX_PARTS = [
 
   var BASE_DIR = new THREE.Vector3(0.78, 0.42, 1).normalize();
   var labelEls = {};
-  var baseCenters = {};
 
   /* ---------------- 环境贴图（程序化） ---------------- */
   function makeEnvTexture() {
@@ -4395,13 +4394,6 @@ window.GEARBOX_PARTS = [
     scene.add(makeGround());
     scene.add(makeGrid());
 
-    // 每件零件的基准中心
-    var tmp = new THREE.Box3();
-    for (var i = 0; i < parts.length; i++) {
-      tmp.setFromObject(parts[i].obj);
-      baseCenters[parts[i].id] = tmp.getCenter(new THREE.Vector3());
-    }
-
     // 控制器
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -4453,7 +4445,7 @@ window.GEARBOX_PARTS = [
           var p = parts[i];
           if (!p._corners) continue;
           for (var k = 0; k < 8; k++) {
-            v.copy(p._corners[k]).add(p.obj.position).project(camera);
+            v.copy(p._corners[k]).applyQuaternion(p.obj.quaternion).add(p.obj.position).project(camera);
             if (v.z > 1 || v.z < -1) continue;
             if (v.x < mnx) mnx = v.x;
             if (v.x > mxx) mxx = v.x;
@@ -4721,16 +4713,14 @@ window.GEARBOX_PARTS = [
     measureInsets();
     var list = focusList();
     var pts = [];
+    var cv = new THREE.Vector3();
     for (var i = 0; i < list.length; i++) {
       var p = list[i];
       if (!p._corners) continue;
-      var off = p.dir.clone().multiplyScalar(p.dist * explode);
       for (var k = 0; k < 8; k++) {
-        pts.push({
-          x: p._corners[k].x + off.x,
-          y: p._corners[k].y + off.y,
-          z: p._corners[k].z + off.z
-        });
+        // 角点经自转 + 零件位置（转动时组原点绕轴转，必须用实际位置）
+        cv.copy(p._corners[k]).applyQuaternion(p.obj.quaternion).add(p.obj.position);
+        pts.push({ x: cv.x, y: cv.y, z: cv.z });
       }
     }
     if (!pts.length) return null;
@@ -4852,7 +4842,9 @@ window.GEARBOX_PARTS = [
         continue;
       }
 
-      v3.copy(baseCenters[pp.id]).add(pp.obj.position);
+      // 零件中心 = 局部中心经自转 + 组位置。
+      // 转动时组原点（不在轴上）会绕轴转圈，用"基准中心 + 组位置"会让标签跟着甩。
+      v3.copy(pp._lc).applyQuaternion(pp.obj.quaternion).add(pp.obj.position);
       v3.project(camera);
       if (v3.z > 1 || v3.z < -1) {
         el.style.opacity = '0';
@@ -4979,7 +4971,8 @@ window.GEARBOX_PARTS = [
 
   /* 箱体透明度：爆炸渐隐 + 手动透明开关，取两者更透明的那个 */
   function updateHousingOpacity(e) {
-    var byExplode = 1 - smoothstep(0.06, 0.52, e) * 0.94;
+    // 爆炸时箱体略微变淡便于看清内部，但最多淡到 0.55，保持可见
+    var byExplode = 1 - smoothstep(0.06, 0.52, e) * 0.45;
     var o = housingGhost ? Math.min(byExplode, 0.22) : byExplode;
     setHousingOpacity(o);
   }
