@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>船用减速齿轮箱 · 3D 爆炸演示</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- 3D 画布 -->
+<div id="stage">
+  <canvas id="scene"></canvas>
+  <div id="labels"></div>
+</div>
+
+<!-- 界面层（由 js/hud.js 动态生成全部内容） -->
+<div id="hud-root"></div>
+
+<!-- 加载遮罩 -->
+<div id="boot">
+  <div class="boot-inner">
+    <div class="boot-gear"></div>
+    <div class="boot-title">船用减速齿轮箱</div>
+    <div class="boot-sub">MARINE REDUCTION GEARBOX</div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-hint">正在装配三维模型…</div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="js/parts-data.js"></script>
+<script src="js/gearbox-model.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

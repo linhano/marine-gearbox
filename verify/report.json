@@ -1,0 +1,194 @@
+[
+  {
+    "name": "mobile",
+    "size": "390x844",
+    "base": {
+      "hud": 8,
+      "parts": 25,
+      "sw": 390,
+      "win": 390,
+      "ndc": {
+        "ndcX": [
+          -0.89,
+          0.89
+        ],
+        "ndcY": [
+          -0.21,
+          0.64
+        ],
+        "pxW": 349,
+        "pxH": 358
+      }
+    },
+    "ex": {
+      "ndc": {
+        "ndcX": [
+          -0.9,
+          0.89
+        ],
+        "ndcY": [
+          -0.25,
+          0.66
+        ],
+        "pxW": 349,
+        "pxH": 383
+      },
+      "labels": 9
+    },
+    "dr": {
+      "items": 25,
+      "groups": 5
+    },
+    "card": {
+      "open": true,
+      "name": "中间轴",
+      "count": "第 13 / 25 件",
+      "specs": 6
+    },
+    "errs": []
+  },
+  {
+    "name": "tablet",
+    "size": "820x1180",
+    "base": {
+      "hud": 8,
+      "parts": 25,
+      "sw": 820,
+      "win": 820,
+      "ndc": {
+        "ndcX": [
+          -0.74,
+          0.74
+        ],
+        "ndcY": [
+          -0.38,
+          0.69
+        ],
+        "pxW": 608,
+        "pxH": 631
+      }
+    },
+    "ex": {
+      "ndc": {
+        "ndcX": [
+          -0.86,
+          0.85
+        ],
+        "ndcY": [
+          -0.49,
+          0.79
+        ],
+        "pxW": 699,
+        "pxH": 758
+      },
+      "labels": 15
+    },
+    "dr": {
+      "items": 25,
+      "groups": 5
+    },
+    "card": {
+      "open": true,
+      "name": "中间轴",
+      "count": "第 13 / 25 件",
+      "specs": 6
+    },
+    "errs": []
+  },
+  {
+    "name": "desktop",
+    "size": "1440x900",
+    "base": {
+      "hud": 8,
+      "parts": 25,
+      "sw": 1440,
+      "win": 1440,
+      "ndc": {
+        "ndcX": [
+          -0.29,
+          0.29
+        ],
+        "ndcY": [
+          -0.27,
+          0.67
+        ],
+        "pxW": 412,
+        "pxH": 424
+      }
+    },
+    "ex": {
+      "ndc": {
+        "ndcX": [
+          -0.33,
+          0.33
+        ],
+        "ndcY": [
+          -0.37,
+          0.76
+        ],
+        "pxW": 472,
+        "pxH": 511
+      },
+      "labels": 14
+    },
+    "dr": {
+      "items": 25,
+      "groups": 5
+    },
+    "card": {
+      "open": true,
+      "name": "中间轴",
+      "count": "第 13 / 25 件",
+      "specs": 6
+    },
+    "errs": []
+  },
+  {
+    "name": "landscape",
+    "size": "844x390",
+    "base": {
+      "hud": 8,
+      "parts": 25,
+      "sw": 844,
+      "win": 844,
+      "ndc": {
+        "ndcX": [
+          -0.16,
+          0.16
+        ],
+        "ndcY": [
+          -0.12,
+          0.58
+        ],
+        "pxW": 132,
+        "pxH": 135
+      }
+    },
+    "ex": {
+      "ndc": {
+        "ndcX": [
+          -0.19,
+          0.19
+        ],
+        "ndcY": [
+          -0.21,
+          0.68
+        ],
+        "pxW": 158,
+        "pxH": 173
+      },
+      "labels": 5
+    },
+    "dr": {
+      "items": 25,
+      "groups": 5
+    },
+    "card": {
+      "open": true,
+      "name": "中间轴",
+      "count": "第 13 / 25 件",
+      "specs": 6
+    },
+    "errs": []
+  }
+]
